@@ -218,36 +218,87 @@
 ╰───────────────┴──────────────────────╯
 
 */
--- 4.
- 
--- Which restaurant offers the most menu items?
+-- 4. Which restaurant offers the most menu items?
+-- SELECT restaurant_id, COUNT(*) FROM menu_items GROUP BY restaurant_id ORDER BY COUNT(*) DESC; 
+/*
+╭───────────────┬──────────╮
+│ restaurant_id │ COUNT(*) │
+╞═══════════════╪══════════╡
+│            30 │       10 │
+│            28 │       10 │
+│            25 │       10 │
+│            24 │       10 │
+│            19 │       10 │
+│             8 │       10 │
+│             7 │       10 │
+│             4 │       10 │
+│             1 │       10 │
+│            29 │        9 │
+│            27 │        9 │
+│            22 │        9 │
+│            20 │        9 │
+│            17 │        9 │
+│            16 │        9 │
+│            15 │        9 │
+│            12 │        9 │
+│             9 │        9 │
+│             6 │        9 │
+│             3 │        9 │
+│             2 │        9 │
+│            26 │        8 │
+│            23 │        8 │
+│            21 │        8 │
+│            18 │        8 │
+│            14 │        8 │
+│            13 │        8 │
+│            11 │        8 │
+│            10 │        8 │
+│             5 │        8 │
+╰───────────────┴──────────╯
+*/
+-- 5. How many orders are there of each status?
+-- SELECT status, COUNT(*) FROM orders GROUP BY status;
+/*
+╭──────────────────┬──────────╮
+│      status      │ COUNT(*) │
+╞══════════════════╪══════════╡
+│ cancelled        │       85 │
+│ delivered        │     1196 │
+│ out for delivery │        3 │
+│ placed           │        9 │
+│ preparing        │        7 │
+╰──────────────────┴──────────╯
+*/
+-- 6. How many orders has each driver delivered? Look at the first row of the results: what does a NULL driver_id mean?
+-- SELECT driver_id, COUNT(*) FROM orders GROUP BY driver_id;
+/*
+╭───────────┬──────────╮
+│ driver_id │ COUNT(*) │
+╞═══════════╪══════════╡
+│ NULL      │       51 │ NULL means order is either still placed or has been cancelled. 
+│         1 │       82 │
+│         2 │       63 │
+│         3 │       69 │
+│         4 │       78 │
+│         5 │       58 │
+│         6 │       61 │
+│         7 │       73 │
+│         8 │       77 │
+│         9 │       82 │
+│        10 │       80 │
+│        11 │       80 │
+│        12 │       82 │
+│        13 │       71 │
+│        14 │       68 │
+│        15 │       66 │
+│        16 │       65 │
+│        17 │       94 │
+╰───────────┴──────────╯
+*/
+-- 7. SELECT restaurant_id, COUNT(*), COUNT(driver_id) FROM orders GROUP BY restaurant_id; What does the difference between the two counts tell you on each row?
+-- SELECT restaurant_id, COUNT(*), COUNT(driver_id) FROM orders GROUP BY restaurant_id;
+-- The more orders a restaurant has, the more drivers it will have.
 
--- 5.
- 
--- How many orders are there of each status?
-
--- 6.
- 
--- How many orders has each driver delivered? Look at the first row of the results: what does a NULL
- 
--- driver_id
--- mean?
-
--- 7.
- 
--- SELECT
- 
--- restaurant_id
--- , COUNT(*), COUNT(
--- driver_id
--- ) FROM orders GROUP BY
- 
--- restaurant_id
--- ; What does the
--- difference between the two counts tell you on each row?
-
--- 8.
- 
--- A colleague wants the number of restaurants per cuisine, with the restaurant names. They run SELECT
--- cuisine, name, COUNT(*) FROM restaurants GROUP BY cuisine; It runs without an error, but the name
--- column is misleading. Why? How could you make this work the way they want?
+-- 8. A colleague wants the number of restaurants per cuisine, with the restaurant names. They run SELECT cuisine, name, COUNT(*) FROM restaurants GROUP BY cuisine; It runs without an error, but the name column is misleading. Why? How could you make this work the way they want?
+-- SELECT cuisine, name, COUNT(*) FROM restaurants GROUP BY cuisine; old prompt; does not list every restaurant
+-- SELECT name, cuisine FROM restaurants ORDER BY cuisine; new prompt; lists every restaurant, sorted by cuisine
